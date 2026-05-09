@@ -1,0 +1,24 @@
+# Environments
+.env
+.venv/
+venv/
+ENV/
+env/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Model Data and Checkpoints
+# Ignore large files that exceed GitHub's 100MB limit
+Code/*.npy
+Code/*.csv
+Code/*.pkl
+Code/*.keras
+Code/.ipynb_checkpoints/
+
+# OS specific files
+.DS_Store
+Thumbs.db

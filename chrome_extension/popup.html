@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Phishing Detector</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+    <div class="container">
+
+        <!-- Header -->
+        <div class="header">
+            <span class="header-icon">🛡️</span>
+            <div>
+                <h1>Phishing Detector</h1>
+                <p class="header-sub">AI-powered URL protection</p>
+            </div>
+        </div>
+
+        <!-- URL display -->
+        <div class="url-card">
+            <span class="url-label">Scanning</span>
+            <p id="urlDisplay" class="url-text" title="">Loading...</p>
+        </div>
+
+        <!-- Status box: safe / phishing / loading / offline -->
+        <div id="statusBox" class="status-box loading">
+            <div class="status-icon" id="statusIcon">⏳</div>
+            <div class="status-text-group">
+                <h2 id="statusText">Analyzing...</h2>
+                <p id="confidenceText"></p>
+            </div>
+        </div>
+
+        <!-- Confidence gauge (shown for safe/phishing) -->
+        <div id="gaugeSection" class="gauge-section hidden">
+            <div class="gauge-label">
+                <span id="gaugeLabel">Confidence</span>
+                <span id="gaugePct">—</span>
+            </div>
+            <div class="gauge-track">
+                <div class="gauge-fill" id="gaugeFill"></div>
+            </div>
+        </div>
+
+        <!-- SHAP Explanations (phishing only) -->
+        <div id="explanationBox" class="explanation-box hidden">
+            <h3 class="section-title">Detection Factors</h3>
+            <ul id="explanationList"></ul>
+        </div>
+
+        <!-- Tips (phishing only) -->
+        <div id="tipsBox" class="tips-box hidden">
+            <h3 class="section-title">⚡ Quick Actions</h3>
+            <ul class="tips-list">
+                <li>Don't enter passwords or personal info</li>
+                <li>Don't download files from this page</li>
+                <li>Close this tab immediately</li>
+            </ul>
+        </div>
+
+        <!-- Error box -->
+        <div id="errorBox" class="error-box hidden">
+            <p id="errorText"></p>
+        </div>
+
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+</html>

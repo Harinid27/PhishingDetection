@@ -1,0 +1,217 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    width: 340px;
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+    background-color: #12121e;
+    color: #e0e0f0;
+}
+
+.container { padding: 16px; }
+
+/* ── Header ── */
+.header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+    margin-bottom: 14px;
+}
+
+.header-icon { font-size: 28px; }
+
+.header h1 {
+    font-size: 15px;
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: -0.3px;
+}
+
+.header-sub {
+    font-size: 11px;
+    color: #6060a0;
+    margin-top: 1px;
+}
+
+/* ── URL card ── */
+.url-card {
+    background: #1c1c2e;
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 8px;
+    padding: 10px 12px;
+    margin-bottom: 12px;
+}
+
+.url-label {
+    display: block;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #5050a0;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.url-text {
+    font-size: 12px;
+    color: #b0b0d0;
+    word-break: break-all;
+    line-height: 1.45;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* ── Status box ── */
+.status-box {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 16px;
+    border-radius: 10px;
+    margin-bottom: 12px;
+    transition: all 0.3s ease;
+}
+
+.status-icon { font-size: 26px; flex-shrink: 0; }
+
+.status-text-group { flex: 1; }
+
+.status-box h2 {
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.status-box p {
+    font-size: 12px;
+    margin-top: 2px;
+    opacity: 0.8;
+}
+
+/* States */
+.loading  { background: #1e1e30; border: 1px solid #2e2e48; color: #a0a0c0; }
+.safe     { background: rgba(0,200,83,0.10); border: 1px solid rgba(0,200,83,0.30); color: #4cd980; }
+.phishing { background: rgba(255,60,48,0.12); border: 1px solid rgba(255,60,48,0.35); color: #ff5547; }
+.offline  { background: rgba(80,80,160,0.12); border: 1px solid rgba(80,80,160,0.30); color: #8080c0; }
+
+/* ── Confidence gauge ── */
+.gauge-section {
+    margin-bottom: 12px;
+}
+
+.gauge-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11.5px;
+    color: #7070a0;
+    margin-bottom: 6px;
+}
+
+.gauge-track {
+    background: rgba(255,255,255,0.06);
+    border-radius: 100px;
+    height: 8px;
+    overflow: hidden;
+}
+
+.gauge-fill {
+    height: 100%;
+    border-radius: 100px;
+    width: 0%;
+    transition: width 0.8s cubic-bezier(0.34, 1.2, 0.64, 1);
+}
+
+.gauge-fill.safe-fill    { background: linear-gradient(90deg, #00b84a, #00c853); }
+.gauge-fill.phish-fill   { background: linear-gradient(90deg, #ff6b35, #ff3b30); }
+.gauge-fill.offline-fill { background: linear-gradient(90deg, #4040a0, #6060c0); }
+
+/* ── Explanation box ── */
+.explanation-box {
+    background: #1a1a2c;
+    border: 1px solid rgba(255,60,48,0.15);
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+}
+
+.section-title {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: #ff8070;
+    margin-bottom: 10px;
+}
+
+.explanation-box ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.explanation-box li {
+    display: flex;
+    align-items: flex-start;
+    gap: 7px;
+    font-size: 12.5px;
+    color: #c09090;
+    line-height: 1.45;
+}
+
+.explanation-box li::before {
+    content: '›';
+    color: #ff5040;
+    font-size: 16px;
+    line-height: 1.1;
+    flex-shrink: 0;
+}
+
+/* ── Tips box ── */
+.tips-box {
+    background: rgba(255,200,0,0.04);
+    border: 1px solid rgba(255,200,0,0.12);
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+}
+
+.tips-box .section-title { color: #ffd166; }
+
+.tips-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.tips-list li {
+    font-size: 12px;
+    color: #a09060;
+    line-height: 1.45;
+    padding-left: 14px;
+    position: relative;
+}
+
+.tips-list li::before {
+    content: '·';
+    position: absolute;
+    left: 4px;
+    color: #ffd166;
+}
+
+/* ── Error box ── */
+.error-box {
+    background: rgba(255,149,0,0.07);
+    border: 1px dashed rgba(255,149,0,0.3);
+    border-radius: 8px;
+    padding: 10px 12px;
+    color: #ff9500;
+    font-size: 12px;
+}
+
+.hidden { display: none !important; }

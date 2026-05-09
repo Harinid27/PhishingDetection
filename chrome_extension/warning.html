@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⚠️ Phishing Site Detected</title>
+    <link rel="stylesheet" href="warning.css">
+</head>
+<body>
+    <div class="warning-container">
+
+        <div class="icon-ring">
+            <div class="icon-inner">⚠</div>
+        </div>
+
+        <h1 class="warning-title">Dangerous Site Detected</h1>
+        <p class="warning-subtitle">Our AI model has identified this site as a likely <strong>phishing attempt</strong>.</p>
+
+        <div class="url-card">
+            <span class="url-label">Blocked URL</span>
+            <span class="url-text" id="blockedUrl">—</span>
+        </div>
+
+        <div class="confidence-bar-wrapper">
+            <div class="confidence-label">
+                <span>Phishing Confidence</span>
+                <span id="confidencePercent">—</span>
+            </div>
+            <div class="confidence-bar-track">
+                <div class="confidence-bar-fill" id="confidenceBar"></div>
+            </div>
+        </div>
+
+        <div class="explanation-section" id="explanationSection">
+            <h3 class="explanation-title">Why was this flagged?</h3>
+            <ul class="explanation-list" id="explanationList"></ul>
+        </div>
+
+        <div class="tips-section">
+            <h3 class="tips-title">What should you do?</h3>
+            <ul class="tips-list">
+                <li>🔒 Do NOT enter your passwords or personal information</li>
+                <li>🚫 Do NOT download any files from this page</li>
+                <li>✅ Click <strong>"Go Back to Safety"</strong> to leave immediately</li>
+            </ul>
+        </div>
+
+        <div class="button-group">
+            <button class="btn-safe" id="btnBack" onclick="goBack()">
+                ← Go Back to Safety
+            </button>
+            <button class="btn-proceed" id="btnProceed" onclick="proceedAnyway()">
+                I understand the risk, proceed anyway
+            </button>
+        </div>
+
+        <p class="footer-note">
+            Detection by <strong>Phishing Detector Extension</strong> · CNN-LSTM + XGBoost + SHAP
+        </p>
+
+    </div>
+
+    <script src="warning.js"></script>
+</body>
+</html>
